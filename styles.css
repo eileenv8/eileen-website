@@ -260,6 +260,7 @@ p:last-child { margin-bottom: 0; }
 .entries h3 { margin-bottom: 0.15rem; }
 .entries .date { font-size: var(--small); color: var(--ink-faint); letter-spacing: 0.04em; }
 .entries p { font-size: var(--text); color: var(--ink-soft); margin: 0.35rem 0 0; }
+.entries.spaces { margin-top: 2rem; }
 
 .note {
   max-width: var(--measure);
