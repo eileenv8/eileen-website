@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{PAGE_TITLE}}</title>
+<meta name="description" content="{{META_DESCRIPTION}}">
+<meta name="author" content="{{AUTHOR_NAME}}">
+<link rel="canonical" href="https://eileen.jubil.ee/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESCRIPTION}}">
+<meta property="og:url" content="https://eileen.jubil.ee/">
+<meta name="twitter:card" content="summary">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🜂</text></svg>">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="nav__name" href="#top">{{NAV_NAME}}</a>
+    <ul class="nav__links">
+      <li><a href="#about">{{ABOUT_EYEBROW}}</a></li>
+      <li><a href="#work">{{WORK_EYEBROW}}</a></li>
+      <li><a href="/timeline/">Timeline</a></li>
+      <li><a href="#contact">{{CONTACT_EYEBROW}}</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div id="hero-canvas" aria-hidden="true"></div>
+  <div class="wrap hero__inner">
+    <h1>{{HERO_NAME}}</h1>
+    <p class="hero__role">{{HERO_ROLE}}</p>
+    <p class="hero__lede">{{HERO_LEDE}}</p>
+    <p class="hero__meta">{{HERO_LOCATION}} &middot; <a href="#contact">{{HERO_CTA}}</a></p>
+  </div>
+</header>
+
+<main>
+
+<section id="about" class="reveal">
+  <div class="wrap">
+    <p class="eyebrow">{{ABOUT_EYEBROW}}</p>
+    <div class="about">
+    <div class="prose">
+{{ABOUT_PROSE_HTML}}
+    </div>
+{{ABOUT_IMAGE_HTML}}
+    </div>
+  </div>
+</section>
+
+<section id="work" class="reveal">
+  <div class="wrap">
+    <p class="eyebrow">{{WORK_EYEBROW}}</p>
+
+    <ul class="sprint-list">
+{{WORK_SPRINTS_HTML}}
+    </ul>
+
+    <div class="sprint-notes">
+{{WORK_NOTES_HTML}}
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <div class="wrap">
+    <p class="eyebrow">{{CONTACT_EYEBROW}}</p>
+    <h2>{{CONTACT_HEADING}}</h2>
+{{CONTACT_EXTRA_HTML}}    <p><a class="contact-mail" href="mailto:{{CONTACT_EMAIL_ATTR}}">{{CONTACT_EMAIL}}</a></p>
+    <ul class="elsewhere">
+{{CONTACT_ELSEWHERE_HTML}}
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>{{FOOTER_TEXT}}</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+<script src="sketch.js"></script>
+<script>
+// Sticky-nav hairline + current-section highlighting + section reveal.
+(function () {
+  var nav = document.getElementById('nav');
+  var sentinel = document.getElementById('top');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav__links a[href^="#"]'));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      nav.classList.toggle('is-stuck', !e[0].isIntersecting);
+    }, { rootMargin: '-80px 0px 0px 0px' }).observe(sentinel);
+
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a, i) {
+          a.setAttribute('aria-current', sections[i] === en.target ? 'true' : 'false');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { if (s) spy.observe(s); });
+
+    var reveals = document.querySelectorAll('.reveal');
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-visible'); ro.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    Array.prototype.forEach.call(reveals, function (el) { ro.observe(el); });
+  } else {
+    Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (el) {
+      el.classList.add('is-visible');
+    });
+  }
+})();
+</script>
+</body>
+</html>

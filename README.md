@@ -7,7 +7,10 @@ sketch. No framework, no build step, no CMS.
 
 | File | What it is |
 |---|---|
-| `index.html` | The whole page. All copy lives here. |
+| `content/home.md` | All editable homepage copy and frontmatter metadata (synced from Obsidian). |
+| `templates/index.html` | HTML page shell rendered with copy from `content/home.md`. |
+| `scripts/build.mjs` | Zero-dependency Node script that builds `index.html` from `content/home.md`. |
+| `index.html` | Generated landing page served on Vercel. |
 | `styles.css` | All styling. Colors and spacing are CSS variables at the top, in `:root`. |
 | `sketch.js` | The p5.js animation behind the hero: a mycelial network that grows, fuses into nodes, and pulses. |
 | `vercel.json` | Tells Vercel this is a static site, not a Next.js app. |
@@ -17,9 +20,7 @@ sketch. No framework, no build step, no CMS.
 
 ## Editing it
 
-Open `index.html` in a text editor and change the words. That's it — there is
-nothing to install, compile, or rebuild. To see your changes locally, open the
-file in a browser, or run a small server so relative paths behave:
+Edit homepage copy in Obsidian (`Projects/Personal Website/Eileen Website Copy.md`) and click **Publish to eileen.jubil.ee**, or edit `content/home.md` directly and run `node scripts/build.mjs` to regenerate `index.html`. To preview locally, run a small static server so relative paths behave:
 
 ```
 python3 -m http.server 8000    # then visit http://localhost:8000
